@@ -1,0 +1,14 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class category extends Model
+{
+    protected $fillable = ['title', 'slug','meta_title','meta_keywords','meta_description'];
+
+      public function articles(){
+        return $this->belongsToMany(article::class);
+    }
+}
